@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrato de comunicación · Tres compromisos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F2; --card:#FEFCF8; --ink:#28241F; --ink-soft:#6E655A;
+    --line:#EAE1D3; --line-strong:#DBCFBC; --accent:#4A3F6B; --accent-soft:#EDE9F2;
+    --gold:#BC8734; --gold-bg:#F6EED9;
+    --shadow:0 1px 2px rgba(40,36,31,.04), 0 10px 34px rgba(40,36,31,.07);
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; min-height:100vh;
+    background:radial-gradient(1100px 560px at 88% -12%, #F3EDE1 0%, transparent 58%), var(--paper);
+    color:var(--ink); font-family:'Instrument Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px; margin:0 auto; padding:clamp(20px,4vw,44px) clamp(16px,4vw,32px) 72px;}
+
+  .eyebrow{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 12px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:""; width:26px; height:1.5px; background:var(--accent); opacity:.55;}
+  h1{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:clamp(2rem,5.2vw,3.05rem); line-height:1.04; letter-spacing:-.015em; margin:0 0 16px;}
+  h1 em{font-style:italic;}
+  .lede{color:var(--ink-soft); font-size:clamp(1rem,1.6vw,1.1rem); max-width:60ch; margin:0 0 8px;}
+  .lede strong{color:var(--ink); font-weight:600;}
+
+  .instr{background:var(--accent-soft); border-radius:14px; padding:15px 18px; margin:22px 0 18px; font-size:.95rem;}
+  .instr b{color:var(--accent);}
+
+  /* lista ordenable */
+  .screen{display:none;} .screen.active{display:block;}
+  .list{display:grid; gap:9px;}
+  .item{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;
+    background:var(--card); border:1px solid var(--line); border-radius:13px; padding:12px 14px;
+    box-shadow:0 1px 2px rgba(40,36,31,.04); cursor:grab; transition:border-color .15s, box-shadow .15s, background .15s, opacity .15s, transform .08s;}
+  .item:active{cursor:grabbing;}
+  .item.dragging{opacity:.4;}
+  .item.dragover{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  .item.top{background:var(--gold-bg); border-color:var(--gold);}
+  .rank{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1rem; flex:none;
+    border:1.5px solid var(--line-strong); color:var(--ink-soft); background:#fff;}
+  .item.top .rank{background:var(--gold); border-color:var(--gold); color:#fff;}
+  .body .t{font-weight:600; font-size:1rem; line-height:1.25;}
+  .body .m{font-size:.85rem; color:var(--ink-soft); margin-top:2px;}
+  .item.dim-out{opacity:.62;}
+  .arrows{display:flex; flex-direction:column; gap:3px; flex:none;}
+  .arrows button{width:28px; height:22px; border-radius:6px; border:1px solid var(--line-strong); background:#fff; color:var(--ink-soft); cursor:pointer; font-size:.7rem; line-height:1; padding:0; transition:background .12s,color .12s;}
+  .arrows button:hover:not(:disabled){background:var(--accent-soft); color:var(--accent);}
+  .arrows button:disabled{opacity:.3; cursor:default;}
+
+  .cutline{display:flex; align-items:center; gap:12px; margin:4px 2px; color:var(--gold); font-size:.8rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;}
+  .cutline::before, .cutline::after{content:""; flex:1; height:1.5px; background:repeating-linear-gradient(90deg,var(--gold) 0 6px, transparent 6px 12px); opacity:.5;}
+
+  .gen-wrap{margin-top:24px;}
+  .btn{font-family:'Instrument Sans',sans-serif; font-size:1rem; font-weight:600; padding:14px 26px; border-radius:13px; border:1.5px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; transition:transform .1s, box-shadow .15s; box-shadow:0 6px 20px rgba(74,63,107,.22);}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--accent); box-shadow:none;}
+  .btn-ghost:hover{background:var(--accent-soft);}
+
+  /* contrato */
+  .contract{background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r); box-shadow:var(--shadow); padding:clamp(24px,4vw,40px); position:relative;}
+  .contract::before{content:""; position:absolute; inset:9px; border:1.5px solid var(--gold); border-radius:12px; pointer-events:none; opacity:.4;}
+  .c-inner{position:relative;}
+  .c-eyebrow{text-align:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 6px;}
+  .c-title{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:clamp(1.6rem,4vw,2.1rem); text-align:center; margin:0 0 20px; letter-spacing:-.01em;}
+  .c-line{font-size:1.02rem; line-height:1.9; margin:0 0 6px;}
+  .c-field{border:none; border-bottom:1.5px solid var(--line-strong); background:transparent; font-family:'Fraunces',Georgia,serif; font-size:1.02rem; color:var(--accent); padding:2px 6px; min-width:120px; text-align:center; font-style:italic;}
+  .c-field:focus{outline:none; border-bottom-color:var(--accent);}
+  .c-intro{font-size:1.02rem; margin:14px 0 18px;}
+  .commit{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:flex-start; margin:0 0 16px; padding:14px 16px; background:var(--gold-bg); border-radius:12px;}
+  .commit .n{font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.3rem; color:var(--gold); line-height:1;}
+  .commit .ct{font-weight:600; font-size:1.05rem; margin:0 0 3px;}
+  .commit .cm{font-size:.92rem; color:var(--ink-soft); margin:0;}
+  .commit .cm b{color:var(--gold); font-weight:600;}
+  .c-review{margin:18px 0 0; font-size:1rem;}
+  .c-close{font-family:'Fraunces',Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; margin:20px 0 0; font-size:1rem;}
+  .c-sign{display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:flex-end; margin-top:26px; padding-top:8px;}
+  .c-sign .slot{flex:1; min-width:180px;}
+  .c-sign .slot .line{border-bottom:1.5px solid var(--ink-soft); height:34px;}
+  .c-sign .slot .lbl{font-size:.8rem; color:var(--ink-soft); margin-top:6px; text-transform:uppercase; letter-spacing:.08em;}
+
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
+  .warn{color:var(--gold); font-size:.9rem; margin-top:14px; display:none;}
+  .warn.show{display:block;}
+
+  footer.foot{margin-top:42px; padding-top:16px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:.8rem;}
+
+  @media (max-width:480px){
+    .item{grid-template-columns:auto 1fr auto; gap:10px; padding:11px 12px;}
+    .body .m{display:none;}
+    .item.top .body .m{display:block;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;}}
+  @media print{
+    body{background:#fff;}
+    .eyebrow,.lede,.instr,#rankScreen,.actions,footer.foot,.warn,.gen-wrap{display:none !important;}
+    #contractScreen{display:block !important;}
+    .contract{box-shadow:none; border:2px solid var(--gold);}
+    .c-field{border-bottom:1px solid #999;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Cierre del curso · Compromiso personal</p>
+    <h1>Mi contrato de <em>comunicación</em></h1>
+    <p class="lede">Todo lo trabajado cabe en unos pocos gestos. Elige <strong>los tres</strong> que más quieres cuidar tú, y conviértelos en un compromiso concreto y revisable.</p>
+    <div class="instr"><b>Cómo hacerlo:</b> ordena los diez compromisos del más importante para ti (arriba) al menos. Puedes arrastrarlos o usar las flechas ▲▼. <b>Solo los tres primeros</b> pasarán a tu contrato.</div>
+  </header>
+
+  <!-- ORDENAR -->
+  <section class="screen active" id="rankScreen">
+    <div class="list" id="list"></div>
+    <div class="gen-wrap">
+      <button class="btn" id="genBtn">Generar mi contrato con los 3 primeros</button>
+      <p class="warn" id="warn">Escribe tu nombre en el contrato antes de imprimirlo.</p>
+    </div>
+  </section>
+
+  <!-- CONTRATO -->
+  <section class="screen" id="contractScreen">
+    <div class="contract">
+      <div class="c-inner">
+        <p class="c-eyebrow">Contrato personal de comunicación</p>
+        <h2 class="c-title">Mis tres compromisos</h2>
+
+        <p class="c-line">Yo, <input class="c-field" id="fName" placeholder="tu nombre" aria-label="Tu nombre">, de la comunidad <input class="c-field" id="fCommunity" placeholder="comunidad / zona" aria-label="Comunidad o zona">,</p>
+        <p class="c-line">a <input class="c-field" id="fDate" aria-label="Fecha">, me comprometo a cuidar mi comunicación con estos tres pasos:</p>
+
+        <div id="commits"></div>
+
+        <p class="c-review">Revisaré cómo voy el <input class="c-field" id="fReview" aria-label="Fecha de revisión">.</p>
+
+        <p class="c-close">Tres pasos bastan para empezar. Los pequeños, sostenidos, cambian una comunidad.</p>
+
+        <div class="c-sign">
+          <div class="slot"><div class="line"></div><div class="lbl">Firma</div></div>
+          <div class="slot"><div class="line"></div><div class="lbl">Una hermana que me acompaña a sostenerlo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn btn-ghost" id="backBtn">Volver a ordenar</button>
+    </div>
+  </section>
+
+  <footer class="foot">Contrato de comunicación · Compromiso personal para la comunicación interna.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 10 compromisos destilados de los cuatro temas del curso
+  var COMMITMENTS = [
+    {t:"Escuchar hasta el final, sin interrumpir.", m:"Dejo terminar antes de responder, aunque crea que ya sé lo que van a decir."},
+    {t:"Estar presente cuando alguien me habla.", m:"Suelto el móvil o la tarea y la miro."},
+    {t:"Hablar con la persona, no de la persona.", m:"Lo que tengo que decir sobre alguien, se lo digo a ella primero."},
+    {t:"Cumplir lo que digo, hasta en lo pequeño.", m:"Si digo «hablamos luego», vuelvo; y si no puedo, aviso."},
+    {t:"Reconocer mis errores a tiempo.", m:"Cuando me equivoco, lo reconozco yo antes de que se note."},
+    {t:"Guardar lo que se me confía.", m:"Lo que me dicen en confianza no sale de mí."},
+    {t:"Poner cada cosa en su canal.", m:"No mezclo lo urgente, lo oficial y lo fraterno en el mismo lugar."},
+    {t:"Cerrar el círculo.", m:"Cuando alguien me comparte algo, le digo después qué pasó con ello."},
+    {t:"Cuidar a quien tiene menos acceso o distinta lengua.", m:"Me aseguro de que la información llega también a quien no lee la pantalla o no domina el idioma."},
+    {t:"Preguntar antes de suponer.", m:"Si no sé cómo le llega algo a la otra, se lo pregunto en vez de imaginarlo."}
+  ];
+
+  // orden actual = array de índices
+  var order = COMMITMENTS.map(function(_,i){ return i; });
+
+  var listEl = document.getElementById('list');
+  var dragFrom = null;
+
+  function render(){
+    listEl.innerHTML = "";
+    order.forEach(function(cIdx, pos){
+      if(pos === 3){
+        var cut = document.createElement('div');
+        cut.className = "cutline";
+        cut.textContent = "Solo los tres de arriba pasan a tu contrato";
+        listEl.appendChild(cut);
+      }
+      var c = COMMITMENTS[cIdx];
+      var row = document.createElement('div');
+      row.className = "item" + (pos<3 ? " top" : " dim-out");
+      row.setAttribute('draggable','true');
+      row.dataset.pos = pos;
+
+      row.innerHTML =
+        '<div class="rank">'+(pos+1)+'</div>'+
+        '<div class="body"><div class="t">'+c.t+'</div><div class="m">'+c.m+'</div></div>'+
+        '<div class="arrows">'+
+          '<button class="up" '+(pos===0?'disabled':'')+' aria-label="Subir">▲</button>'+
+          '<button class="down" '+(pos===order.length-1?'disabled':'')+' aria-label="Bajar">▼</button>'+
+        '</div>';
+
+      row.querySelector('.up').addEventListener('click', function(){ move(pos, pos-1); });
+      row.querySelector('.down').addEventListener('click', function(){ move(pos, pos+1); });
+
+      row.addEventListener('dragstart', function(e){ dragFrom = pos; row.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; });
+      row.addEventListener('dragend', function(){ dragFrom=null; row.classList.remove('dragging'); clearOver(); });
+      row.addEventListener('dragover', function(e){ e.preventDefault(); row.classList.add('dragover'); });
+      row.addEventListener('dragleave', function(){ row.classList.remove('dragover'); });
+      row.addEventListener('drop', function(e){ e.preventDefault(); if(dragFrom!==null) move(dragFrom, pos); });
+
+      listEl.appendChild(row);
+    });
+  }
+
+  function clearOver(){
+    var els = listEl.querySelectorAll('.dragover');
+    for(var i=0;i<els.length;i++) els[i].classList.remove('dragover');
+  }
+
+  function move(from, to){
+    if(to<0 || to>=order.length || from===to) return;
+    var it = order.splice(from,1)[0];
+    order.splice(to,0,it);
+    render();
+  }
+
+  // ---- generar contrato ----
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function fmt(d){ return d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear(); }
+
+  function generate(){
+    var host = document.getElementById('commits');
+    host.innerHTML = "";
+    for(var i=0;i<3;i++){
+      var c = COMMITMENTS[order[i]];
+      var el = document.createElement('div');
+      el.className = "commit";
+      el.innerHTML = '<div class="n">'+(i+1)+'</div>'+
+        '<div><p class="ct">'+c.t+'</p>'+
+        '<p class="cm"><b>En la práctica:</b> '+c.m+'</p></div>';
+      host.appendChild(el);
+    }
+    var today = new Date();
+    var review = new Date(); review.setMonth(review.getMonth()+1);
+    document.getElementById('fDate').value = fmt(today);
+    document.getElementById('fReview').value = fmt(review);
+
+    document.getElementById('rankScreen').classList.remove('active');
+    document.getElementById('contractScreen').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.getElementById('fName').focus();
+  }
+
+  document.getElementById('genBtn').addEventListener('click', generate);
+  document.getElementById('backBtn').addEventListener('click', function(){
+    document.getElementById('contractScreen').classList.remove('active');
+    document.getElementById('rankScreen').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // aviso si intenta imprimir sin nombre
+  window.addEventListener('beforeprint', function(){
+    var w = document.getElementById('warn');
+    if(!document.getElementById('fName').value.trim()) w.classList.add('show');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
