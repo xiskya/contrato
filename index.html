@@ -33,12 +33,25 @@
   .instr{background:var(--accent-soft); border-radius:14px; padding:15px 18px; margin:22px 0 18px; font-size:.95rem;}
   .instr b{color:var(--accent);}
 
-  /* lista ordenable */
   .screen{display:none;} .screen.active{display:block;}
+
+  /* contexto */
+  .ctx{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 1px 2px rgba(40,36,31,.04); padding:20px 22px; margin-bottom:24px;}
+  .ctx h3{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:1.15rem; margin:0 0 4px;}
+  .ctx .sub{color:var(--ink-soft); font-size:.88rem; margin:0 0 16px;}
+  .ctx .f{margin-bottom:12px;}
+  .ctx .f:last-child{margin-bottom:0;}
+  .ctx label{display:block; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; font-weight:600; color:var(--ink-soft); margin-bottom:5px;}
+  .ctx input{width:100%; font-family:'Instrument Sans',sans-serif; font-size:.98rem; color:var(--ink); border:1.5px solid var(--line-strong); border-radius:10px; padding:10px 13px; background:#fff;}
+  .ctx input:focus{outline:none; border-color:var(--accent);}
+
+  .steplbl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 10px;}
+
+  /* lista ordenable */
   .list{display:grid; gap:9px;}
   .item{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;
     background:var(--card); border:1px solid var(--line); border-radius:13px; padding:12px 14px;
-    box-shadow:0 1px 2px rgba(40,36,31,.04); cursor:grab; transition:border-color .15s, box-shadow .15s, background .15s, opacity .15s, transform .08s;}
+    box-shadow:0 1px 2px rgba(40,36,31,.04); cursor:grab; transition:border-color .15s, box-shadow .15s, background .15s, opacity .15s;}
   .item:active{cursor:grabbing;}
   .item.dragging{opacity:.4;}
   .item.dragover{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
@@ -51,12 +64,23 @@
   .body .m{font-size:.85rem; color:var(--ink-soft); margin-top:2px;}
   .item.dim-out{opacity:.62;}
   .arrows{display:flex; flex-direction:column; gap:3px; flex:none;}
-  .arrows button{width:28px; height:22px; border-radius:6px; border:1px solid var(--line-strong); background:#fff; color:var(--ink-soft); cursor:pointer; font-size:.7rem; line-height:1; padding:0; transition:background .12s,color .12s;}
+  .arrows button{width:28px; height:22px; border-radius:6px; border:1px solid var(--line-strong); background:#fff; color:var(--ink-soft); cursor:pointer; font-size:.7rem; line-height:1; padding:0;}
   .arrows button:hover:not(:disabled){background:var(--accent-soft); color:var(--accent);}
   .arrows button:disabled{opacity:.3; cursor:default;}
 
   .cutline{display:flex; align-items:center; gap:12px; margin:4px 2px; color:var(--gold); font-size:.8rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;}
   .cutline::before, .cutline::after{content:""; flex:1; height:1.5px; background:repeating-linear-gradient(90deg,var(--gold) 0 6px, transparent 6px 12px); opacity:.5;}
+
+  /* tercer compromiso propio */
+  .own{background:var(--card); border:2px dashed var(--gold); border-radius:14px; padding:20px 22px; margin-top:22px;}
+  .own .n{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#fff; font-family:'Fraunces',Georgia,serif; font-weight:600; margin-bottom:10px;}
+  .own h3{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:1.2rem; margin:0 0 4px;}
+  .own .sub{color:var(--ink-soft); font-size:.9rem; margin:0 0 14px;}
+  .own .f{margin-bottom:12px;}
+  .own .f:last-child{margin-bottom:0;}
+  .own label{display:block; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; font-weight:600; color:var(--ink-soft); margin-bottom:5px;}
+  .own input{width:100%; font-family:'Instrument Sans',sans-serif; font-size:.98rem; color:var(--ink); border:1.5px solid var(--line-strong); border-radius:10px; padding:10px 13px; background:#fff;}
+  .own input:focus{outline:none; border-color:var(--gold);}
 
   .gen-wrap{margin-top:24px;}
   .btn{font-family:'Instrument Sans',sans-serif; font-size:1rem; font-weight:600; padding:14px 26px; border-radius:13px; border:1.5px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; transition:transform .1s, box-shadow .15s; box-shadow:0 6px 20px rgba(74,63,107,.22);}
@@ -73,13 +97,15 @@
   .c-line{font-size:1.02rem; line-height:1.9; margin:0 0 6px;}
   .c-field{border:none; border-bottom:1.5px solid var(--line-strong); background:transparent; font-family:'Fraunces',Georgia,serif; font-size:1.02rem; color:var(--accent); padding:2px 6px; min-width:120px; text-align:center; font-style:italic;}
   .c-field:focus{outline:none; border-bottom-color:var(--accent);}
-  .c-intro{font-size:1.02rem; margin:14px 0 18px;}
-  .commit{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:flex-start; margin:0 0 16px; padding:14px 16px; background:var(--gold-bg); border-radius:12px;}
+  .c-because{background:var(--accent-soft); border-radius:11px; padding:12px 15px; margin:14px 0 18px; font-size:.93rem; color:var(--ink);}
+  .c-because b{color:var(--accent);}
+  .commit{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:flex-start; margin:0 0 14px; padding:14px 16px; background:var(--gold-bg); border-radius:12px;}
   .commit .n{font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:1.3rem; color:var(--gold); line-height:1;}
-  .commit .ct{font-weight:600; font-size:1.05rem; margin:0 0 3px;}
-  .commit .cm{font-size:.92rem; color:var(--ink-soft); margin:0;}
-  .commit .cm b{color:var(--gold); font-weight:600;}
-  .c-review{margin:18px 0 0; font-size:1rem;}
+  .commit .ct{font-weight:600; font-size:1.05rem; margin:0 0 6px;}
+  .commit .lbl{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--gold); display:block; margin-bottom:3px;}
+  .commit .act{width:100%; font-family:'Instrument Sans',sans-serif; font-size:.92rem; color:var(--ink); border:1.5px solid #E4D5B4; border-radius:9px; padding:8px 11px; background:#fff; line-height:1.4; resize:vertical; min-height:44px;}
+  .commit .act:focus{outline:none; border-color:var(--gold);}
+  .c-review{margin:18px 0 0; font-size:1rem; line-height:1.9;}
   .c-close{font-family:'Fraunces',Georgia,serif; font-style:italic; color:var(--ink-soft); text-align:center; margin:20px 0 0; font-size:1rem;}
   .c-sign{display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:flex-end; margin-top:26px; padding-top:8px;}
   .c-sign .slot{flex:1; min-width:180px;}
@@ -99,11 +125,12 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;}}
   @media print{
-    body{background:#fff;}
     .eyebrow,.lede,.instr,#rankScreen,.actions,footer.foot,.warn,.gen-wrap{display:none !important;}
     #contractScreen{display:block !important;}
+    body{background:#fff;}
     .contract{box-shadow:none; border:2px solid var(--gold);}
     .c-field{border-bottom:1px solid #999;}
+    .commit .act{border:none; padding:0; background:transparent;}
   }
 </style>
 </head>
@@ -113,15 +140,45 @@
   <header>
     <p class="eyebrow">Cierre del curso · Compromiso personal</p>
     <h1>Mi contrato de <em>comunicación</em></h1>
-    <p class="lede">Todo lo trabajado cabe en unos pocos gestos. Elige <strong>los tres</strong> que más quieres cuidar tú, y conviértelos en un compromiso concreto y revisable.</p>
-    <div class="instr"><b>Cómo hacerlo:</b> ordena los diez compromisos del más importante para ti (arriba) al menos. Puedes arrastrarlos o usar las flechas ▲▼. <b>Solo los tres primeros</b> pasarán a tu contrato.</div>
+    <p class="lede">Todo lo trabajado cabe en unos pocos gestos. Elige <strong>dos</strong> que quieras cuidar, <strong>escribe un tercero tuyo</strong>, y conviértelos en algo concreto y revisable.</p>
+    <div class="instr"><b>Cómo hacerlo:</b> ordena la lista del más importante para ti (arriba) al menos —arrastrando o con las flechas ▲▼—. <b>Los dos primeros</b> pasarán a tu contrato, junto con el que escribas tú.</div>
   </header>
 
   <!-- ORDENAR -->
   <section class="screen active" id="rankScreen">
+
+    <div class="ctx">
+      <h3>Lo que traes de esta mañana</h3>
+      <p class="sub">Opcional, pero hace tu contrato mucho más tuyo. Si has hecho las otras actividades, recupéralo aquí.</p>
+      <div class="f">
+        <label>Tu punto más frío en el termómetro de la escucha</label>
+        <input type="text" id="ctxCold" placeholder="Ej.: De la escucha a la acción">
+      </div>
+      <div class="f">
+        <label>El canal que acordasteis como «el oficial»</label>
+        <input type="text" id="ctxChannel" placeholder="Ej.: el correo / el tablón">
+      </div>
+    </div>
+
+    <p class="steplbl">Paso 1 · Ordena y quédate con dos</p>
     <div class="list" id="list"></div>
+
+    <div class="own">
+      <div class="n">3</div>
+      <h3>Y ahora uno tuyo</h3>
+      <p class="sub">Con tus palabras, sobre lo que de verdad quieres cambiar. Este es el que más compromete.</p>
+      <div class="f">
+        <label>Mi tercer compromiso</label>
+        <input type="text" id="ownT" placeholder="Me comprometo a…">
+      </div>
+      <div class="f">
+        <label>En la práctica, esto significa…</label>
+        <input type="text" id="ownM" placeholder="Qué haré, con quién y cuándo">
+      </div>
+    </div>
+
     <div class="gen-wrap">
-      <button class="btn" id="genBtn">Generar mi contrato con los 3 primeros</button>
+      <button class="btn" id="genBtn">Generar mi contrato</button>
       <p class="warn" id="warn">Escribe tu nombre en el contrato antes de imprimirlo.</p>
     </div>
   </section>
@@ -136,9 +193,11 @@
         <p class="c-line">Yo, <input class="c-field" id="fName" placeholder="tu nombre" aria-label="Tu nombre">, de la comunidad <input class="c-field" id="fCommunity" placeholder="comunidad / zona" aria-label="Comunidad o zona">,</p>
         <p class="c-line">a <input class="c-field" id="fDate" aria-label="Fecha">, me comprometo a cuidar mi comunicación con estos tres pasos:</p>
 
+        <div class="c-because" id="cBecause" style="display:none;"></div>
+
         <div id="commits"></div>
 
-        <p class="c-review">Revisaré cómo voy el <input class="c-field" id="fReview" aria-label="Fecha de revisión">.</p>
+        <p class="c-review">Revisaré cómo voy el <input class="c-field" id="fReview" aria-label="Fecha de revisión">, y le he pedido a <input class="c-field" id="fWho" placeholder="una hermana" aria-label="Quién me lo preguntará"> que ese día me pregunte cómo me ha ido.</p>
 
         <p class="c-close">Tres pasos bastan para empezar. Los pequeños, sostenidos, cambian una comunidad.</p>
 
@@ -162,7 +221,6 @@
 (function(){
   "use strict";
 
-  // 10 compromisos destilados de los cuatro temas del curso
   var COMMITMENTS = [
     {t:"Escuchar hasta el final, sin interrumpir.", m:"Dejo terminar antes de responder, aunque crea que ya sé lo que van a decir."},
     {t:"Estar presente cuando alguien me habla.", m:"Suelto el móvil o la tarea y la miro."},
@@ -176,7 +234,7 @@
     {t:"Preguntar antes de suponer.", m:"Si no sé cómo le llega algo a la otra, se lo pregunto en vez de imaginarlo."}
   ];
 
-  // orden actual = array de índices
+  var TOP = 2; // del listado pasan dos; el tercero lo escribe ella
   var order = COMMITMENTS.map(function(_,i){ return i; });
 
   var listEl = document.getElementById('list');
@@ -185,17 +243,16 @@
   function render(){
     listEl.innerHTML = "";
     order.forEach(function(cIdx, pos){
-      if(pos === 3){
+      if(pos === TOP){
         var cut = document.createElement('div');
         cut.className = "cutline";
-        cut.textContent = "Solo los tres de arriba pasan a tu contrato";
+        cut.textContent = "Solo los dos de arriba pasan a tu contrato";
         listEl.appendChild(cut);
       }
       var c = COMMITMENTS[cIdx];
       var row = document.createElement('div');
-      row.className = "item" + (pos<3 ? " top" : " dim-out");
+      row.className = "item" + (pos<TOP ? " top" : " dim-out");
       row.setAttribute('draggable','true');
-      row.dataset.pos = pos;
 
       row.innerHTML =
         '<div class="rank">'+(pos+1)+'</div>'+
@@ -230,22 +287,48 @@
     render();
   }
 
-  // ---- generar contrato ----
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   function fmt(d){ return d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear(); }
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function addCommit(host, n, title, action){
+    var el = document.createElement('div');
+    el.className = "commit";
+    el.innerHTML = '<div class="n">'+n+'</div>'+
+      '<div><p class="ct">'+esc(title)+'</p>'+
+      '<span class="lbl">En la práctica</span>'+
+      '<textarea class="act" rows="2"></textarea></div>';
+    el.querySelector('.act').value = action;
+    host.appendChild(el);
+  }
 
   function generate(){
     var host = document.getElementById('commits');
     host.innerHTML = "";
-    for(var i=0;i<3;i++){
+
+    for(var i=0;i<TOP;i++){
       var c = COMMITMENTS[order[i]];
-      var el = document.createElement('div');
-      el.className = "commit";
-      el.innerHTML = '<div class="n">'+(i+1)+'</div>'+
-        '<div><p class="ct">'+c.t+'</p>'+
-        '<p class="cm"><b>En la práctica:</b> '+c.m+'</p></div>';
-      host.appendChild(el);
+      addCommit(host, i+1, c.t, c.m);
     }
+
+    var ownT = document.getElementById('ownT').value.trim();
+    var ownM = document.getElementById('ownM').value.trim();
+    addCommit(host, 3, ownT || "(escribe aquí tu tercer compromiso)", ownM);
+
+    // contexto de la mañana
+    var cold = document.getElementById('ctxCold').value.trim();
+    var chan = document.getElementById('ctxChannel').value.trim();
+    var bec = document.getElementById('cBecause');
+    var parts = [];
+    if(cold) parts.push('mi punto más frío en la escucha fue <b>'+esc(cold)+'</b>');
+    if(chan) parts.push('acordamos que nuestro canal oficial es <b>'+esc(chan)+'</b>');
+    if(parts.length){
+      bec.innerHTML = 'Lo hago sabiendo que ' + parts.join(', y que ') + '.';
+      bec.style.display = 'block';
+    } else {
+      bec.style.display = 'none';
+    }
+
     var today = new Date();
     var review = new Date(); review.setMonth(review.getMonth()+1);
     document.getElementById('fDate').value = fmt(today);
@@ -264,7 +347,6 @@
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
-  // aviso si intenta imprimir sin nombre
   window.addEventListener('beforeprint', function(){
     var w = document.getElementById('warn');
     if(!document.getElementById('fName').value.trim()) w.classList.add('show');
